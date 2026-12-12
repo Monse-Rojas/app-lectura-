@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aventura de Letras</title>
+  <meta name="theme-color" content="#ff6b6b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Letras">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <h1>✨ Aventura de Letras ✨</h1>
+    <div class="panel-progreso">
+      <div class="marcador">
+        ⭐ Estrellas: <span id="contador-estrellas">0</span>
+      </div>
+      <p class="estado-progreso" aria-live="polite">
+        <span id="niveles-visitados">Visitados: 0/10</span>
+        <span id="niveles-completados">Completados: 0/10</span>
+      </p>
+      <button class="boton-reiniciar-progreso" id="boton-reiniciar-progreso" type="button">
+        Reiniciar todo el progreso
+      </button>
+      <button class="boton-instalar-app" id="boton-instalar-app" type="button" hidden>
+        📲 Instalar App
+      </button>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <nav class="navegacion-niveles" aria-label="Niveles del juego">
+      <button class="boton-nivel activo" type="button" data-nivel="nivel-vocales" aria-pressed="true">
+        Nivel 1: Vocales
+      </button>
+      <button class="boton-nivel" type="button" data-nivel="nivel-abecedario" aria-pressed="false">
+        Nivel 2: Abecedario
+      </button>
+      <button class="boton-nivel" type="button" data-nivel="nivel-silabas" aria-pressed="false">
+        Nivel 3: Sílabas
+      </button>
+      <button class="boton-nivel" type="button" data-nivel="nivel-palabras" aria-pressed="false">
+        Nivel 4: Formar Palabras
+      </button>
+      <button class="boton-nivel" type="button" data-nivel="nivel-oraciones" aria-pressed="false">
+        Nivel 5: Leer Oraciones
+      </button>
+      <button class="boton-nivel" type="button" data-nivel="nivel-historias" aria-pressed="false">
+        Nivel 6: Mini Historias
+      </button>
+      <button class="boton-nivel" type="button" data-nivel="nivel-dictado" aria-pressed="false">
+        Nivel 7: Dictado Mágico
+      </button>
+      <button class="boton-nivel" type="button" data-nivel="nivel-racha" aria-pressed="false">
+        Nivel 8: Racha Mágica
+      </button>
+      <button class="boton-nivel" type="button" data-nivel="nivel-cuentos" aria-pressed="false">
+        Nivel 9: Fábrica de Cuentos
+      </button>
+      <button class="boton-nivel" type="button" data-nivel="nivel-final" aria-pressed="false">
+        Nivel 10: Gran Final 🏆
+      </button>
+    </nav>
+
+    <section class="guia" aria-label="Mascota guía">
+      <div class="mascota" aria-hidden="true">🦉</div>
+      <p class="burbuja" id="mensaje-mascota" aria-live="polite">
+        ¡Hola, explorador! Toca las vocales para descubrirlas.
+      </p>
+    </section>
+
+    <section class="nivel-panel" id="nivel-vocales" aria-labelledby="titulo-vocales">
+      <h2 id="titulo-vocales">Nivel 1: Toca una vocal para escucharla</h2>
+
+      <div class="cuadricula-vocales">
+        <button class="tarjeta" type="button" data-nivel="nivel-vocales" data-letra="A" data-palabra="Abeja">
+          <span class="letra">A a</span>
+          <span class="emoji">🐝</span>
+          <span class="palabra">Abeja</span>
+        </button>
+
+        <button class="tarjeta" type="button" data-nivel="nivel-vocales" data-letra="E" data-palabra="Elefante">
+          <span class="letra">E e</span>
+          <span class="emoji">🐘</span>
+          <span class="palabra">Elefante</span>
+        </button>
+
+        <button class="tarjeta" type="button" data-nivel="nivel-vocales" data-letra="I" data-palabra="Isla">
+          <span class="letra">I i</span>
+          <span class="emoji">🏝️</span>
+          <span class="palabra">Isla</span>
+        </button>
+
+        <button class="tarjeta" type="button" data-nivel="nivel-vocales" data-letra="O" data-palabra="Oso">
+          <span class="letra">O o</span>
+          <span class="emoji">🐻</span>
+          <span class="palabra">Oso</span>
+        </button>
+
+        <button class="tarjeta" type="button" data-nivel="nivel-vocales" data-letra="U" data-palabra="Uva">
+          <span class="letra">U u</span>
+          <span class="emoji">🍇</span>
+          <span class="palabra">Uva</span>
+        </button>
+      </div>
+
+      <section class="celebracion" id="celebracion" aria-live="polite" hidden>
+        <div class="celebracion-emoji" aria-hidden="true">🎉🌟🎉</div>
+        <h2>¡Felicidades, completaste el Nivel 1!</h2>
+        <p>¡Ya descubriste las cinco vocales!</p>
+        <button class="boton-reiniciar" id="boton-reiniciar" type="button">
+          Jugar otra vez
+        </button>
+      </section>
+    </section>
+
+    <section class="nivel-panel" id="nivel-abecedario" aria-labelledby="titulo-abecedario" hidden>
+      <h2 id="titulo-abecedario">Nivel 2: El abecedario completo</h2>
+      <div class="filtro-letras">
+        <label for="filtro-abecedario">Ver:</label>
+        <select id="filtro-abecedario">
+          <option value="todas">Todas las letras</option>
+          <option value="a-i">A - I</option>
+          <option value="j-q">J - Q</option>
+          <option value="r-z">R - Z</option>
+        </select>
+      </div>
+      <div class="cuadricula-vocales cuadricula-abecedario" id="cuadricula-abecedario"></div>
+    </section>
+
+    <section class="nivel-panel" id="nivel-silabas" aria-labelledby="titulo-silabas" hidden>
+      <h2 id="titulo-silabas">Nivel 3: Fábrica de Sílabas</h2>
+      <p class="instruccion-silabas">Elige una consonante para formar sílabas.</p>
+      <div class="selector-consonantes" id="selector-consonantes" role="group" aria-label="Elige una consonante"></div>
+      <p class="nota-silabas" id="nota-silabas" aria-live="polite" hidden></p>
+      <div class="cuadricula-vocales cuadricula-silabas" id="cuadricula-silabas" aria-live="polite"></div>
+    </section>
+
+    <section class="nivel-panel" id="nivel-palabras" aria-labelledby="titulo-palabras" hidden>
+      <h2 id="titulo-palabras">Nivel 4: ¡Forma la Palabra!</h2>
+      <p class="instruccion-palabras">Mira la pista y ordena las sílabas para descubrir la palabra.</p>
+      <div class="reto-palabra">
+        <p class="progreso-palabras" id="progreso-palabras"></p>
+        <div class="emoji-palabra" id="emoji-palabra" aria-hidden="true"></div>
+        <button class="boton-pista" id="boton-pista" type="button">🔊 Escuchar pista</button>
+
+        <div class="espacios-silabas" id="espacios-palabra" aria-label="Sílabas elegidas" aria-live="polite"></div>
+        <div class="opciones-silabas" id="opciones-palabra" aria-label="Sílabas para elegir"></div>
+        <p class="mensaje-reto" id="mensaje-reto" aria-live="polite"></p>
+
+        <div class="acciones-palabra">
+          <button class="boton-borrar" id="boton-borrar-palabra" type="button">
+            Borrar / Reiniciar palabra
+          </button>
+        </div>
+
+        <section class="celebracion-palabra" id="celebracion-palabra" aria-live="polite" hidden>
+          <div class="celebracion-emoji" aria-hidden="true">🎉🌟🎉</div>
+          <h3 id="mensaje-celebracion-palabra"></h3>
+          <button class="boton-siguiente" id="boton-siguiente-palabra" type="button"></button>
+        </section>
+      </div>
+    </section>
+
+    <section class="nivel-panel" id="nivel-oraciones" aria-labelledby="titulo-oraciones" hidden>
+      <h2 id="titulo-oraciones">Nivel 5: ¡Lee y Completa!</h2>
+      <p class="instruccion-oraciones">Lee la oración y elige la palabra que completa la idea.</p>
+      <div class="reto-oracion">
+        <p class="progreso-oraciones" id="progreso-oraciones"></p>
+        <div class="emoji-oracion" id="emoji-oracion" aria-hidden="true"></div>
+        <button class="boton-pista" id="boton-leer-oracion" type="button">🔊 Leer oración</button>
+
+        <p class="oracion-lectura" aria-live="polite">
+          <span id="inicio-oracion"></span>
+          <strong class="espacio-oracion" id="espacio-oracion">___</strong>
+          <span id="final-oracion"></span>
+        </p>
+        <div class="opciones-oracion" id="opciones-oracion" aria-label="Opciones de palabras"></div>
+        <p class="mensaje-oracion" id="mensaje-oracion" aria-live="polite"></p>
+        <button class="boton-siguiente" id="boton-siguiente-oracion" type="button" hidden>
+          Siguiente Oración
+        </button>
+      </div>
+    </section>
+
+    <section class="nivel-panel" id="nivel-historias" aria-labelledby="titulo-historias" hidden>
+      <h2 id="titulo-historias">Nivel 6: ¡Mini Historias!</h2>
+      <p class="instruccion-historias">Lee o escucha cada historia y responde la pregunta.</p>
+      <div class="reto-historia">
+        <p class="progreso-historias" id="progreso-historias"></p>
+        <h3 class="titulo-historia" id="titulo-historia"></h3>
+        <div class="emoji-historia" id="emoji-historia" aria-hidden="true"></div>
+        <button class="boton-pista" id="boton-leer-historia" type="button">🔊 Leer historia</button>
+        <article class="texto-historia" aria-live="polite">
+          <p id="texto-historia"></p>
+        </article>
+        <p class="pregunta-historia" id="pregunta-historia"></p>
+        <div class="opciones-historia" id="opciones-historia" aria-label="Opciones de respuesta"></div>
+        <p class="mensaje-historia" id="mensaje-historia" aria-live="polite"></p>
+        <button class="boton-siguiente" id="boton-siguiente-historia" type="button" hidden>
+          Siguiente Historia
+        </button>
+      </div>
+    </section>
+
+    <section class="nivel-panel" id="nivel-dictado" aria-labelledby="titulo-dictado" hidden>
+      <h2 id="titulo-dictado">Nivel 7: ¡Dictado Mágico!</h2>
+      <p class="instruccion-dictado">Escucha con atención y elige la palabra que oigas.</p>
+      <div class="reto-dictado">
+        <p class="progreso-dictado" id="progreso-dictado"></p>
+        <button class="boton-pista boton-escuchar-dictado" id="boton-escuchar-dictado" type="button">
+          🎧 Escuchar palabra
+        </button>
+        <button class="boton-pista boton-pista-dictado" id="boton-pista-dictado" type="button">
+          💡 Pista con emoji
+        </button>
+        <div class="emoji-pista-dictado" id="emoji-pista-dictado" aria-label="Pista visual" hidden></div>
+        <div class="opciones-dictado" id="opciones-dictado" aria-label="Palabras para elegir"></div>
+        <p class="mensaje-dictado" id="mensaje-dictado" aria-live="polite"></p>
+        <section class="celebracion-dictado" id="celebracion-dictado" aria-live="polite" hidden>
+          <div class="celebracion-emoji" aria-hidden="true">🎉🌟🎉</div>
+          <h3 id="texto-celebracion-dictado"></h3>
+          <button class="boton-siguiente" id="boton-siguiente-dictado" type="button">
+            Siguiente Dictado
+          </button>
+        </section>
+      </div>
+    </section>
+
+    <section class="nivel-panel" id="nivel-racha" aria-labelledby="titulo-racha" hidden>
+      <h2 id="titulo-racha">Nivel 8: ¡Racha Mágica!</h2>
+      <p class="instruccion-racha">Escucha cada reto y acumula tantos aciertos seguidos como puedas.</p>
+
+      <div class="configuracion-racha">
+        <label for="modo-racha">Elige un modo:</label>
+        <select id="modo-racha">
+          <option value="relajado">Modo Relajado</option>
+          <option value="contrarreloj">Modo Contrarreloj</option>
+        </select>
+      </div>
+
+      <div class="marcadores-racha" aria-live="polite">
+        <p>✨ Racha actual: <span id="racha-actual">0</span></p>
+        <p>🏆 Mejor racha: <span id="mejor-racha">0</span></p>
+      </div>
+
+      <div class="temporizador-racha" id="temporizador-racha" hidden>
+        <p id="texto-temporizador-racha">Tiempo: 40 s</p>
+        <div class="barra-tiempo-racha" id="barra-tiempo-racha" role="progressbar"
+          aria-label="Tiempo restante" aria-valuemin="0" aria-valuemax="40" aria-valuenow="40">
+          <span id="relleno-tiempo-racha"></span>
+        </div>
+      </div>
+
+      <button class="boton-iniciar-racha" id="boton-iniciar-racha" type="button">
+        ✨ Iniciar / Reiniciar Ronda
+      </button>
+
+      <section class="reto-racha" id="reto-racha" aria-live="polite" hidden>
+        <p class="progreso-racha" id="progreso-racha"></p>
+        <button class="boton-pista boton-repetir-racha" id="boton-repetir-racha" type="button">
+          🔊 Escuchar de nuevo
+        </button>
+        <div class="opciones-racha" id="opciones-racha" aria-label="Respuestas posibles"></div>
+        <p class="mensaje-racha" id="mensaje-racha"></p>
+      </section>
+    </section>
+
+    <section class="nivel-panel" id="nivel-cuentos" aria-labelledby="titulo-cuentos" hidden>
+      <h2 id="titulo-cuentos">Nivel 9: ¡Fábrica de Cuentos!</h2>
+      <p class="instruccion-cuentos">Elige una tarjeta en cada grupo y crea una aventura fantástica.</p>
+
+      <div class="selectores-cuento">
+        <section class="grupo-cuento" aria-labelledby="titulo-personaje">
+          <h3 id="titulo-personaje">1. Personaje</h3>
+          <div class="opciones-cuento" id="opciones-personaje" role="group" aria-label="Elige un personaje"></div>
+        </section>
+        <section class="grupo-cuento" aria-labelledby="titulo-lugar">
+          <h3 id="titulo-lugar">2. Lugar</h3>
+          <div class="opciones-cuento" id="opciones-lugar" role="group" aria-label="Elige un lugar"></div>
+        </section>
+        <section class="grupo-cuento" aria-labelledby="titulo-accion">
+          <h3 id="titulo-accion">3. Acción</h3>
+          <div class="opciones-cuento" id="opciones-accion" role="group" aria-label="Elige una acción"></div>
+        </section>
+        <section class="grupo-cuento" aria-labelledby="titulo-objeto">
+          <h3 id="titulo-objeto">4. Objeto mágico</h3>
+          <div class="opciones-cuento" id="opciones-objeto" role="group" aria-label="Elige un objeto mágico"></div>
+        </section>
+      </div>
+
+      <div class="acciones-cuento">
+        <button class="boton-sorpresa-cuento" id="boton-sorpresa-cuento" type="button">
+          🎲 Cuento Sorpresa
+        </button>
+        <button class="boton-crear-cuento" id="boton-crear-cuento" type="button" disabled>
+          ✨ Crear Cuento
+        </button>
+      </div>
+
+      <article class="libro-abierto" id="libro-cuento" aria-live="polite" hidden>
+        <div class="pagina-libro pagina-portada">
+          <div class="escena-cuento" aria-hidden="true">
+            <span id="emoji-personaje-cuento"></span>
+            <span id="emoji-lugar-cuento"></span>
+            <span id="emoji-accion-cuento"></span>
+            <span id="emoji-objeto-cuento"></span>
+          </div>
+          <h3 id="encabezado-cuento"></h3>
+          <button class="boton-pista boton-escuchar-cuento" id="boton-escuchar-cuento" type="button">
+            🔊 Escuchar mi cuento
+          </button>
+        </div>
+        <div class="pagina-libro pagina-lectura">
+          <p class="texto-cuento" id="texto-cuento"></p>
+          <div class="pregunta-cuento">
+            <p class="enunciado-pregunta-cuento" id="enunciado-pregunta-cuento">
+              ¿Qué objeto mágico usó el personaje en tu cuento?
+            </p>
+            <div class="respuestas-cuento" id="respuestas-cuento" aria-label="Respuestas de comprensión"></div>
+            <p class="mensaje-pregunta-cuento" id="mensaje-pregunta-cuento" aria-live="polite"></p>
+            <p class="celebracion-pregunta-cuento" id="celebracion-pregunta-cuento" aria-live="polite" hidden>
+              ¡Correcto! ¡Ganaste 3 estrellas mágicas! 🌟
+            </p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="nivel-panel nivel-final" id="nivel-final" aria-labelledby="titulo-final" hidden>
+      <h2 id="titulo-final">Nivel 10: ¡Gran Final y Diploma!</h2>
+      <p class="instruccion-final">Completa cinco retos distintos para convertirte en Súper Lector.</p>
+      <button class="boton-iniciar-final" id="boton-iniciar-final" type="button">
+        🏆 Iniciar Gran Final
+      </button>
+
+      <section class="reto-final" id="reto-final" aria-live="polite" hidden>
+        <p class="progreso-final" id="progreso-final"></p>
+        <div class="contenido-reto-final" id="contenido-reto-final"></div>
+        <p class="mensaje-final" id="mensaje-final"></p>
+        <button class="boton-siguiente-final" id="boton-siguiente-final" type="button" hidden>
+          Siguiente Reto
+        </button>
+      </section>
+
+      <section class="graduacion-final" id="graduacion-final" aria-live="polite" hidden>
+        <div class="celebracion-final">
+          <div class="confeti-final" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="celebracion-emoji" aria-hidden="true">🎉🏆🎉</div>
+          <h3>¡Lo lograste, Súper Lector!</h3>
+          <p>Completaste los cinco retos del Gran Final. ¡Tu diploma ya está listo!</p>
+        </div>
+
+        <label class="campo-nombre-diploma" for="nombre-diploma">
+          Escribe tu nombre:
+          <input id="nombre-diploma" type="text" maxlength="40" autocomplete="name" placeholder="Tu nombre">
+        </label>
+
+        <article class="diploma" id="diploma" aria-label="Diploma Oficial de Súper Lector">
+          <p class="encabezado-diploma">AVENTURA DE LETRAS PRESENTA</p>
+          <div class="insignia-diploma" aria-hidden="true">🏆</div>
+          <h3>DIPLOMA OFICIAL</h3>
+          <p class="texto-diploma">Se otorga con orgullo a</p>
+          <p class="nombre-diploma" id="nombre-diploma-mostrado">Súper Lector</p>
+          <p class="texto-diploma">por completar el Gran Final y demostrar curiosidad, esfuerzo y amor por la lectura.</p>
+          <div class="datos-diploma">
+            <p>⭐ Total de estrellas: <strong id="total-estrellas-diploma">0</strong></p>
+            <p>📅 Fecha: <strong id="fecha-diploma"></strong></p>
+          </div>
+          <p class="firma-diploma">Con cariño,<br><strong>🦉 Búho Guía</strong></p>
+        </article>
+
+        <button class="boton-imprimir-diploma" id="boton-imprimir-diploma" type="button">
+          🖨️ Imprimir / Guardar Diploma
+        </button>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(error => {
+          console.error('No se pudo registrar el Service Worker.', error);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
